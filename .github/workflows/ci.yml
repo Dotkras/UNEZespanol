@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Install deps
+        run: |
+          pip install -r requirements.txt
+
+      - name: Run pylint
+        run: pylint unezpanol.py || true
+
+      - name: Run mypy
+        run: mypy unezpanol.py
+
+      - name: Run tests
+        run: pytest --maxfail=1 --disable-warnings -q
+
+      - name: Run coverage
+        run: |
+          coverage run -m pytest
+          coverage xml
